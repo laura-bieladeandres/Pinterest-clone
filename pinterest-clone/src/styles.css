@@ -1,0 +1,192 @@
+/* src/styles.css */
+
+/* Reset básico */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: #f7f8fb;
+  color: #1c1e21;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #e60023;
+}
+
+/* Buscador */
+.header .search-form {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  max-width: 500px;
+}
+
+.header .search-form input {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+}
+
+.header .search-form button {
+  padding: 8px 16px;
+  font-size: 14px;
+  border: none;
+  border-radius: 20px;
+  background: #e60023;
+  color: #fff;
+  cursor: pointer;
+}
+.header .search-form button:hover {
+  background: #b8001b;
+}
+
+/* App */
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 18px;
+}
+
+/* Masonry */
+.gallery {
+  column-count: 4;
+  column-gap: 16px;
+  padding: 8px;
+}
+
+@media (max-width: 1100px) {
+  .gallery { column-count: 3; }
+}
+@media (max-width: 800px) {
+  .gallery { column-count: 2; }
+}
+@media (max-width: 480px) {
+  .gallery { column-count: 1; }
+}
+
+/* Photo card */
+.photo-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  margin-bottom: 16px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  /* 👇 muy importante para masonry */
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  -moz-column-break-inside: avoid;
+}
+
+.photo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.photo-card img {
+  width: 100%;
+  display: block;
+}
+
+/* Info inferior */
+.photo-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background: #fff;
+  font-size: 14px;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.author-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.author-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.author-name {
+  font-weight: 600;
+  color: #111827;
+}
+.author-username {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+/* Botones */
+.photo-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f1f1;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.action-btn:hover {
+  background: #ddd;
+}
+
+/* Loading & Error */
+.loading {
+  text-align: center;
+  font-size: 1.2rem;
+  margin: 20px 0;
+  color: #555;
+}
+.error {
+  text-align: center;
+  font-size: 1rem;
+  margin: 20px 0;
+  color: #e60023;
+}
